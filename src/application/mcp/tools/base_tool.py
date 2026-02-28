@@ -5,6 +5,7 @@ tool_registry: Dict[str, Callable[..., Any]] = {}
 def register_tool(func: Callable[..., Any]) -> Callable[..., Any]:
     """Decorator to register MCP tools automatically."""
     tool_registry[func.__name__] = func
+    func._is_mcp_tool = True
     return func
 
 class BaseTool:
